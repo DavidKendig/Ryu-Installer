@@ -24,7 +24,7 @@ These are the changes from Calamares 3.4.2 (tag `v3.4.2`), made by David Kendig 
 ### The configuration (`ryu/`)
 * **Pages:** welcome, locale, keyboard, partition, users and summary, then finished.
 * **Install steps:** partition, mount, unpackfs, machineid, fstab, locale, keyboard, localecfg, users, removeuser, hwclock, Ryū OS's post-install step (`shellprocess@ryupost`), bootloader, umount.
-* **Disks:** "erase disk" is the default. File systems are ext4, btrfs or xfs, with an optional small swap partition. Ryū OS's initramfs mounts a plain root file system, so there is no LUKS encryption or LVM.
+* **Disks:** "erase disk" is the default. The file system is ext4, with an optional small swap partition; manual partitioning is also limited to ext4, plus FAT32 for the EFI partition. Ryū OS's kernel has no btrfs or xfs support, and its initramfs mounts a plain root file system, so there is no btrfs, xfs, LUKS encryption or LVM.
 * **System:** the read-only live root (`/run/ryu/lower`) is copied as is, so changes made in the live session never reach the installed system.
 * **Users:** the new account joins `wheel` for sudo; there is no root password. The live user `ryu` is removed.
 * **Boot loader:** GRUB, BIOS or UEFI (EFI id `RyuOS`).
